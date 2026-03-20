@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# nextjs-project-template-extended
 
-## Getting Started
+This project was bootstrapped with a custom "Bleeding Edge" template.
+
+## ⚡ Tech Stack
+
+- **Framework:** Next.js 16 (App Router)
+- **UI Library:** React 19 (RC)
+- **Styling:** Tailwind CSS v4.0 (CSS-first configuration)
+- **Data Fetching:** TanStack React Query v5
+- **Popovers/Selects:** Floating UI
+- **Testing:** Jest + React Testing Library
+- **Deployment:** Docker (Standalone output ready for Cloud Run)
+
+## 📂 Project Structure
+
+- `src/middleware.ts`: Handles Basic Auth for `/admin` routes.
+- `src/api/client.ts`: Generic fetch wrappers (`get`, `post`, `patch`, `put`, `remove`) with centralized error handling.
+- `src/components/ui/`: Contains reusable UI components like `Button`, `Input`, `Popover`, and `Select`.
+- `src/components/providers/`: Contains `QueryProvider`. Make sure to wrap your `layout.tsx` children with this!
+- `src/lib/types.ts`: Shared TypeScript interfaces.
+- `src/lib/utils/`: Contains generic utility functions like `cn`.
+
+## 🚀 Getting Started
 
 First, run the development server:
 
 ```bash
-npm run dev
-# or
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Testing
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+yarn test
+yarn test:watch
+```
 
-## Learn More
+## 🐳 Docker Deployment
 
-To learn more about Next.js, take a look at the following resources:
+This project is configured for standalone output.
+```bash
+docker build -t nextjs-project-template-extended .
+docker run -p 8080:8080 nextjs-project-template-extended
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🛠️ Link Git
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. **Link to Remote Repository:**
+   ```bash
+   git remote add origin https://github.com/YOUR_USERNAME/nextjs-project-template-extended.git
+   ```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+2. **Push:**
+   ```bash
+   git push -u origin main
+   ```
